@@ -37,7 +37,7 @@ It only reads. To connect a sender to a receiver, use NMOS IS-05.
 | File | Job |
 |---|---|
 | `web/index.ts` | The face: the three modules and their clicks |
-| `web/explorer.ts` | The state: the polls of `/api/is04` and of the flow meter, only while the rack shows |
+| `web/explorer.ts` | The state: the polls of `/api/is04` and of the flow meter, only while the bucket shows |
 | `web/nmos-explorer.css` | The face's layout |
 | `test/module-test.json` | The checks for `tools/module-test.mjs` (see [TEST.md](TEST.md)) |
 
