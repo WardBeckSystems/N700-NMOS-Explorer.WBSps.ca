@@ -3,9 +3,9 @@
 <!-- made:top -->
 | Module | What it does | Live module | Archive document | Core code |
 |---|---|---|---|---|
-| **N700 NMOS Explorer Nodes** | EVERY NMOS NODE FOUND | [#nmosexplorer](https://xtm.wbsps.ca/#nmosexplorer) | new module | [wbs-is04](https://github.com/WardBeckSystems/NMOS-IS-04.WBSps.ca/tree/main/rust/src) |
-| **N700 NMOS Explorer Resources** | WHAT IS IN A NODE | [#nmosexplorer](https://xtm.wbsps.ca/#nmosexplorer) | new module | [wbs-is04](https://github.com/WardBeckSystems/NMOS-IS-04.WBSps.ca/tree/main/rust/src) |
-| **N700 NMOS Explorer Resource** | ONE RESOURCE, ITS CHAIN AND ITS SOUND | [#nmosexplorer](https://xtm.wbsps.ca/#nmosexplorer) | new module | [wbs-is04](https://github.com/WardBeckSystems/NMOS-IS-04.WBSps.ca/tree/main/rust/src) |
+| **N700 NMOS Explorer Nodes** | EVERY NMOS NODE FOUND | [#nmosexplorer](https://xtm.wbsps.ca/#nmosexplorer) | new module | [wbs-is04](https://github.com/WardBeckSystems/N9012-NMOS-IS-04.WBSps.ca/tree/main/rust/src) |
+| **N700 NMOS Explorer Resources** | WHAT IS IN A NODE | [#nmosexplorer](https://xtm.wbsps.ca/#nmosexplorer) | new module | [wbs-is04](https://github.com/WardBeckSystems/N9012-NMOS-IS-04.WBSps.ca/tree/main/rust/src) |
+| **N700 NMOS Explorer Resource** | ONE RESOURCE, ITS CHAIN AND ITS SOUND | [#nmosexplorer](https://xtm.wbsps.ca/#nmosexplorer) | new module | [wbs-is04](https://github.com/WardBeckSystems/N9012-NMOS-IS-04.WBSps.ca/tree/main/rust/src) |
 <!-- /made:top -->
 
 NMOS-Explorer.WBSps.ca lists each AMWA NMOS node that the Ward-Beck Audio Tap finds, the resources of a node, and the
@@ -14,9 +14,9 @@ picked resource with its fields, its peaks and its loudness.
 - The XTM shows it under **NMOS → NMOS EXPLORER**.
 - The user asked for it (user, 2026-12-14: "MXL explorer should be duplicated into nmos as a whole new rack for NMOS
   explorer"). It has the same three modules as
-  [MXL EXPLORER](https://github.com/WardBeckSystems/MXL-Explorer.WBSps.ca): a node is what a domain is there.
+  [MXL EXPLORER](https://github.com/WardBeckSystems/X700-MXL-Explorer.WBSps.ca): a node is what a domain is there.
 - This repo holds the face only. The Tap finds and reads the nodes in
-  [NMOS-IS-04.WBSps.ca](https://github.com/WardBeckSystems/NMOS-IS-04.WBSps.ca) (`GET /api/is04`), and meters a flow
+  [NMOS-IS-04.WBSps.ca](https://github.com/WardBeckSystems/N9012-NMOS-IS-04.WBSps.ca) (`GET /api/is04`), and meters a flow
   in MXL-Explorer.WBSps.ca (`GET /api/mxl/explorer/flow`).
 
 | Module | What it does |
@@ -175,7 +175,7 @@ The Tap answers on `http://localhost:8467`. The answers below are from a Tap wit
 <!-- made:hooks -->
 ### DSP and engine
 
-Crate [`wbs-is04`](https://github.com/WardBeckSystems/NMOS-IS-04.WBSps.ca/tree/main/rust/src)
+Crate [`wbs-is04`](https://github.com/WardBeckSystems/N9012-NMOS-IS-04.WBSps.ca/tree/main/rust/src)
 
 | Public item | What it does |
 |---|---|
@@ -217,7 +217,7 @@ npm install && npx vite
 ## Reuse it
 
 <!-- made:reuse -->
-- **As a crate**: the DSP is [`wbs-is04`](https://github.com/WardBeckSystems/NMOS-IS-04.WBSps.ca/tree/main/rust/src), in its own repo.
+- **As a crate**: the DSP is [`wbs-is04`](https://github.com/WardBeckSystems/N9012-NMOS-IS-04.WBSps.ca/tree/main/rust/src), in its own repo.
 - **Its engine** is the plugin `is04` of the [Ward-Beck Audio Tap](https://github.com/WardBeckSystems/Ward-Beck-Audio-Tap): use it through the routes above.
 - **As a face**: the XTM mounts this repo as `NMOS-Explorer.WBSps.ca/`. The face imports the parts that it shares (the module shell, the dot screens) from the `src/` of the XTM, so it runs inside the XTM or a page with that folder. The XTM uses it so (`src/app.ts`):
 
