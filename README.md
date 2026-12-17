@@ -1,4 +1,4 @@
-# NMOS EXPLORER: the NMOS nodes and what is in them
+# N700 NMOS EXPLORER: the NMOS nodes and what is in them
 
 NMOS-Explorer.WBSps.ca lists each AMWA NMOS node that the Ward-Beck Audio Tap finds, the resources of a node, and the
 picked resource with its fields, its peaks and its loudness.
@@ -17,6 +17,15 @@ picked resource with its fields, its peaks and its loudness.
 | **RESOURCES** | A row for each device, source, flow, sender or receiver of the open node. |
 | **RESOURCE** | The picked resource: its fields, the steps to its node, device, source, flow and sender, and its meter. |
 
+Each module has the model number **N700**. The foot of a module tells what it is: IS-04 NODES, IS-04 RESOURCES, IS-04
+RESOURCE.
+
+## How to use
+
+Open **NMOS → NMOS EXPLORER**, with the Tap running. Pick a node, then a kind, then a line: RESOURCE shows its fields. Push
+FLOW, SOURCE or DEVICE to go along the chain, and BACK to return. The steps of each module are in
+[module.json](module.json).
+
 ## Controls
 
 | Module | Control | What it does |
@@ -32,6 +41,13 @@ picked resource with its fields, its peaks and its loudness.
 
 It only reads. To connect a sender to a receiver, use NMOS IS-05.
 
+## Reuse it
+
+- **The data:** any program can read `GET /api/is04` (the resources) and `GET /api/mxl/explorer/flow` (the meter of a
+  flow) on the Tap. The code that finds the nodes is the crate `wbs-is04` in NMOS-IS-04.WBSps.ca.
+- **The face:** `new NmosExplorerView(element).build()` draws the three modules into an element of the XTM. It needs the
+  XTM's screens, keys and meters (the imports at the top of `web/index.ts`).
+
 ## Files
 
 | File | Job |
@@ -39,6 +55,7 @@ It only reads. To connect a sender to a receiver, use NMOS IS-05.
 | `web/index.ts` | The face: the three modules and their clicks |
 | `web/explorer.ts` | The state: the polls of `/api/is04` and of the flow meter, only while the bucket shows |
 | `web/nmos-explorer.css` | The face's layout |
+| `module.json` | The cards of the modules: what each one is, its core code and its steps |
 | `test/module-test.json` | The checks for `tools/module-test.mjs` (see [TEST.md](TEST.md)) |
 
 ## Licence

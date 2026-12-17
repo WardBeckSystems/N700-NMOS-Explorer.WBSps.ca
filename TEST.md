@@ -10,7 +10,7 @@ node tools/module-test.mjs NMOS-Explorer.WBSps.ca
 
 | Check | What it checks |
 |---|---|
-| The XTM, headless, on NMOS → NMOS EXPLORER | 3 modules: `.nmx-nodes`, `.nmx-resources`, `.nmx-resource`, and five kind keys |
+| The XTM, headless, on NMOS → NMOS EXPLORER | 3 modules: `.nmx-nodes`, `.nmx-resources`, `.nmx-resource`, each with the model number N700, and five kind keys |
 | `GET /api/is04` (only when the Tap answers) | The keys `apis`, `kinds`, `open` |
 
 ## Test by hand

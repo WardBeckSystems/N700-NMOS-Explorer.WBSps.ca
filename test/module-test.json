@@ -1,6 +1,6 @@
 {
   "views": [
-    {"view": "nmosexplorer", "minModules": 3, "selectors": {".nmx-nodes": 1, ".nmx-resources": 1, ".nmx-resource": 1, "[data-nmx-kind]": 5}}
+    {"view": "nmosexplorer", "minModules": 3, "models": ["N700"], "selectors": {".nmx-nodes": 1, ".nmx-resources": 1, ".nmx-resource": 1, "[data-nmx-kind]": 5}}
   ],
   "api": [
     {"path": "/api/is04", "keys": ["apis", "kinds", "open"]}

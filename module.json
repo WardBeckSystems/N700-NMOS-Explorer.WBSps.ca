@@ -1,0 +1,60 @@
+{
+  "modules": [
+    {
+      "model": "N700",
+      "name": "NMOS Explorer Nodes",
+      "foot": "IS-04 NODES",
+      "does": "EVERY NMOS NODE FOUND",
+      "view": "nmosexplorer",
+      "archive": null,
+      "from": null,
+      "core": { "repo": "WardBeckSystems/NMOS-IS-04.WBSps.ca", "path": "rust/src", "crate": "wbs-is04" },
+      "engine": { "plugin": "is04", "device": "*" },
+      "io": { "in": "data", "out": "none" },
+      "guide": [
+        "PUSH NEXT to see more nodes.",
+        "PICK a node in NODES.",
+        "WATCH IS-04 RESOURCES show only its parts."
+      ]
+    },
+    {
+      "model": "N700",
+      "name": "NMOS Explorer Resources",
+      "foot": "IS-04 RESOURCES",
+      "does": "WHAT IS IN A NODE",
+      "view": "nmosexplorer",
+      "archive": null,
+      "from": null,
+      "core": { "repo": "WardBeckSystems/NMOS-IS-04.WBSps.ca", "path": "rust/src", "crate": "wbs-is04" },
+      "engine": { "plugin": "is04", "device": "*" },
+      "io": { "in": "data", "out": "none" },
+      "guide": [
+        "PICK a kind, for example SENDERS.",
+        "PUSH FIND and type a name.",
+        "PUSH NEXT to see more lines.",
+        "PICK a line.",
+        "WATCH it open in IS-04 RESOURCE."
+      ]
+    },
+    {
+      "model": "N700",
+      "name": "NMOS Explorer Resource",
+      "foot": "IS-04 RESOURCE",
+      "does": "ONE RESOURCE, ITS CHAIN AND ITS SOUND",
+      "view": "nmosexplorer",
+      "archive": null,
+      "from": null,
+      "core": { "repo": "WardBeckSystems/NMOS-IS-04.WBSps.ca", "path": "rust/src", "crate": "wbs-is04" },
+      "engine": { "plugin": "is04", "device": "*" },
+      "io": { "in": "data", "out": "none" },
+      "guide": [
+        "PICK SENDERS in IS-04 RESOURCES.",
+        "PICK a sender of this Tap.",
+        "WATCH PEAK move when it has sound.",
+        "PUSH FLOW to open its flow.",
+        "PUSH BACK to return to the sender.",
+        "WATCH the name of the sender come back."
+      ]
+    }
+  ]
+}

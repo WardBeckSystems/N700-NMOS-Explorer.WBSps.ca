@@ -67,7 +67,7 @@ function fields(o: Open): [string, string][] {
 
 /** Gives the HTML of the three modules. Why: the bay is drawn once; the polls fill it. */
 function bayHtml(): string {
-  const top = '<div class="wbs-mod-top"><span>WBS</span><i class="wbs-screw"></i><span>IS-04</span></div>';
+  const top = '<div class="wbs-mod-top"><span>WBS</span><i class="wbs-screw"></i><span>N700</span></div>';
   const pager = (k: string) => `<div class="nmx-pager">
       <button type="button" class="wbs-key" data-nmx-turn="${k}:-1" title="The page before">BACK</button>
       <span class="nmx-page" data-nmx-page="${k}"></span>
@@ -77,14 +77,14 @@ function bayHtml(): string {
       <div class="nmx-alarm" data-nmx-alarm="nodes"></div>
       <div class="wbs-mod-grp nmx-listgrp" data-title="NODES"><div class="nmx-list" data-nmx-list="nodes"></div></div>
       ${pager('nodes')}
-      <div class="wbs-mod-does">NODES</div>
+      <div class="wbs-mod-does">IS-04 NODES</div>
     </section>
     <section class="wbs-mod ir-mod nmx-mod nmx-resources" data-rack-units="3" style="--rack-units:3" aria-label="NMOS resources">${top}
       <div class="nmx-kinds">${KINDS.map((k) => `<button type="button" class="wbs-key" data-nmx-kind="${k}" aria-pressed="false" title="The ${k} of the open node"><b>${k.toUpperCase()}</b><span data-nmx-total="${k}">--</span></button>`).join('')}</div>
       <div class="nmx-find" data-title="FIND"><span class="nmx-find-scr" data-nmx-find role="button" tabindex="0" title="Find words in the names, the second lines and the ids"></span></div>
       <div class="wbs-mod-grp nmx-listgrp" data-title="RESOURCES" data-nmx-title><div class="nmx-list" data-nmx-list="resources"></div></div>
       ${pager('resources')}
-      <div class="wbs-mod-does">RESOURCES</div>
+      <div class="wbs-mod-does">IS-04 RESOURCES</div>
     </section>
     <section class="wbs-mod ir-mod nmx-mod nmx-resource" data-rack-units="2" style="--rack-units:2" aria-label="NMOS resource">${top}
       <div class="wbs-mod-grp" data-title="RESOURCE"><span class="nmx-name" data-nmx-name></span></div>
@@ -97,7 +97,7 @@ function bayHtml(): string {
           <span data-nmx-s title="Short-term loudness (3 s), LUFS"></span></div></div>
         <div class="wbs-mod-grp nmx-graphgrp" data-title="5 MINUTES"><canvas class="nmx-graph" data-nmx-graph></canvas></div>
       </div>
-      <div class="wbs-mod-does">RESOURCE</div>
+      <div class="wbs-mod-does">IS-04 RESOURCE</div>
     </section>
   </div>`;
 }
@@ -270,10 +270,10 @@ export class NmosExplorerView {
     const h = el as HTMLElement, x = explorer;
     const get = (module: string, does: string, control: string, value: string, path: string): ApiTarget => ({ module, does, control, value, method: 'GET', path });
     const node = h.closest<HTMLElement>('[data-nmx-node]');
-    if (node) { const n = x.nodes.find((r) => r.id === node.dataset.nmxNode); return get('NMOS EXPLORER NODES', 'Each NMOS node that the Tap finds (Bonjour, registries, added by hand)', n?.label ?? 'ALL NODES', n?.sub ?? `${x.nodes.length} nodes`, `/api/is04?kind=nodes${n ? `&node=${n.id}` : ''}`); }
+    if (node) { const n = x.nodes.find((r) => r.id === node.dataset.nmxNode); return get('N700 NMOS EXPLORER NODES', 'Each NMOS node that the Tap finds (Bonjour, registries, added by hand)', n?.label ?? 'ALL NODES', n?.sub ?? `${x.nodes.length} nodes`, `/api/is04?kind=nodes${n ? `&node=${n.id}` : ''}`); }
     const res = h.closest<HTMLElement>('[data-nmx-res], [data-nmx-kind]');
-    if (res) { const r = x.list.rows.find((v) => v.id === res.dataset.nmxRes), k = res.dataset.nmxKind ?? x.kind; return get('NMOS EXPLORER RESOURCES', 'The devices, sources, flows, senders and receivers (IS-04)', r?.label ?? k.toUpperCase(), r?.sub ?? `${x.totals[k as Kind] ?? '--'}`, `/api/is04?kind=${k}&rows=${x.rows}${x.node ? `&node=${x.node}` : ''}${r ? `&open=${k}/${r.id}` : ''}`); }
-    if (h.closest('.nmx-resource') && x.pick) return get('NMOS EXPLORER RESOURCE', 'The picked resource: each IS-04 field, and the meter of its MXL flow', x.open?.label ?? x.pick.id, x.open?.sub ?? '--', `/api/is04?open=${x.pick.kind}/${x.pick.id}`);
+    if (res) { const r = x.list.rows.find((v) => v.id === res.dataset.nmxRes), k = res.dataset.nmxKind ?? x.kind; return get('N700 NMOS EXPLORER RESOURCES', 'The devices, sources, flows, senders and receivers (IS-04)', r?.label ?? k.toUpperCase(), r?.sub ?? `${x.totals[k as Kind] ?? '--'}`, `/api/is04?kind=${k}&rows=${x.rows}${x.node ? `&node=${x.node}` : ''}${r ? `&open=${k}/${r.id}` : ''}`); }
+    if (h.closest('.nmx-resource') && x.pick) return get('N700 NMOS EXPLORER RESOURCE', 'The picked resource: each IS-04 field, and the meter of its MXL flow', x.open?.label ?? x.pick.id, x.open?.sub ?? '--', `/api/is04?open=${x.pick.kind}/${x.pick.id}`);
     return null;
   }
 }
