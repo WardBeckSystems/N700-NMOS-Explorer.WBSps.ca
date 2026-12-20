@@ -1,7 +1,8 @@
 /*! Copyright (c) 2016 Tony Kuzub, contributor and maintainer (i@like.audio). Licensed under the Apache License, Version 2.0 (http://www.apache.org/licenses/LICENSE-2.0). Ward-Beck Systems is a trademark (Ward-Beck.com - Ward-Beck.ca). */
 /**
- * The state of NMOS EXPLORER in the XTM: what GET /api/is04 lists (the nodes, one kind of resource, the picked
- * resource), and the meter of the picked resource's MXL flow (GET /api/mxl/explorer/flow) when it is on this machine.
+ * The state of NMOS (Networked Media Open Specifications) EXPLORER in the XTM (Ward-Beck XTM console): what GET
+ * /api/is04 lists (the nodes, one kind of resource, the picked resource), and the meter of the picked resource's MXL
+ * (Media eXchange Layer) flow (GET /api/mxl/explorer/flow) when it is on this machine.
  *
  * Why a separate file: the face (index.ts) draws the modules, and this file talks to the Tap. The polls run only while
  * the rack shows ("lazy off screen"). The Tap reads the nodes (NMOS-IS-04.WBSps.ca), and only while something asks.
@@ -18,14 +19,14 @@ export const KINDS = ['devices', 'sources', 'flows', 'senders', 'receivers'] as 
 export type Kind = (typeof KINDS)[number];
 export type AnyKind = Kind | 'nodes';
 
-/** One row of a list, as GET /api/is04 gives it. */
+/** One row of a list, as GET /api/is04 gives it. Its field names are the reply's own (representation). */
 export interface Row {
   id: string; label: string; sub: string; node: string; mine: boolean; from: string[];
   active?: boolean; transport?: string; conn?: string; sender_id?: string | null;
 }
 /** The opened resource: its row, its kind and all its IS-04 fields. */
 export interface Open extends Row { kind: AnyKind; json: Record<string, any> }
-/** One API that the Tap reads. */
+/** One API (Application Programming Interface) that the Tap reads. Its field names are the reply's own (representation). */
 export interface Api { kind: 'node' | 'query'; base: string; name: string; ver: string | null; count: number; error: string | null }
 /** One page of a kind. */
 interface Page { total: number; page: number; pages: number; rows: Row[] }
@@ -37,7 +38,7 @@ export type Online = 'yes' | 'no-tap' | 'no-nmos';
 const FLOW_TAG = 'urn:x-wbs:mxl-flow';
 const none = (): Page => ({ total: 0, page: 0, pages: 1, rows: [] });
 
-/** The state: the lists each 2 s, the counts each 10 s, the meter each 250 ms. */
+/** The state: the lists each 2 seconds, the counts each 10 seconds, the meter each 250 milliseconds. */
 class ExplorerState {
   online: Online = 'no-tap';
   reading = false;
@@ -71,16 +72,16 @@ class ExplorerState {
   private flowTimer = new ShownTimer(250, () => void this.pollFlow());
 
   /** Adds a listener that runs after each reply. */
-  onChange(cb: () => void): () => void { this.listeners.add(cb); return () => this.listeners.delete(cb); }
-  private emit(): void { this.listeners.forEach((cb) => cb()); }
-  /** Polls only while `el` shows. */
-  watch(el: Element): void { this.listTimer.watch(el); this.countTimer.watch(el); this.flowTimer.watch(el); }
+  onChange(listener: () => void): () => void { this.listeners.add(listener); return () => this.listeners.delete(listener); }
+  private emit(): void { this.listeners.forEach((listener) => listener()); }
+  /** Polls only while `element` shows. */
+  watch(element: Element): void { this.listTimer.watch(element); this.countTimer.watch(element); this.flowTimer.watch(element); }
 
   /** Gives one reply of GET /api/is04. */
-  private async get(q: Record<string, string | number>): Promise<any> {
-    const r = await fetch(`${DAEMON}/api/is04?${new URLSearchParams(Object.entries(q).filter(([, v]) => v !== '').map(([k, v]) => [k, String(v)]))}`, { cache: 'no-store' });
-    if (!r.ok) throw r.status;
-    return r.json();
+  private async get(query: Record<string, string | number>): Promise<any> {
+    const response = await fetch(`${DAEMON}/api/is04?${new URLSearchParams(Object.entries(query).filter(([, value]) => value !== '').map(([key, value]) => [key, String(value)]))}`, { cache: 'no-store' });
+    if (!response.ok) throw response.status;
+    return response.json();
   }
 
   /** Reads the nodes, the page of the list and the picked resource. A change while it runs asks again. */
@@ -89,25 +90,25 @@ class ExplorerState {
     this.busy.list = true;
     const ask = this.ask;
     try {
-      const k = this.kind;
+      const kind = this.kind;
       const open = this.pick ? `${this.pick.kind}/${this.pick.id}` : '';
-      const [n, l] = await Promise.all([
+      const [nodesReply, listReply] = await Promise.all([
         this.get({ kind: 'nodes', rows: 200 }),
-        this.get({ kind: k, rows: this.rows, [k]: this.page, node: this.node, q: this.find, open }),
+        this.get({ kind, rows: this.rows, [kind]: this.page, node: this.node, q: this.find, open }),
       ]);
       this.online = 'yes';
-      this.reading = !!l.reading;
-      this.apis = n.apis ?? [];
-      this.nodes = n.kinds?.nodes?.rows ?? [];
+      this.reading = !!listReply.reading;
+      this.apis = nodesReply.apis ?? [];
+      this.nodes = nodesReply.kinds?.nodes?.rows ?? [];
       if (ask === this.ask) {
-        this.list = l.kinds?.[k] ?? none();
+        this.list = listReply.kinds?.[kind] ?? none();
         this.page = this.list.page;
-        if (!this.find) this.totals[k] = this.list.total;
-        this.open = l.open ?? null;
+        if (!this.find) this.totals[kind] = this.list.total;
+        this.open = listReply.open ?? null;
       }
-      if (this.node && this.nodes.length && !this.nodes.some((x) => x.id === this.node)) this.openNode('');
-    } catch (e) {
-      this.online = typeof e === 'number' ? 'no-nmos' : 'no-tap';
+      if (this.node && this.nodes.length && !this.nodes.some((node) => node.id === this.node)) this.openNode('');
+    } catch (failure) {
+      this.online = typeof failure === 'number' ? 'no-nmos' : 'no-tap';
       this.apis = []; this.nodes = []; this.list = none(); this.open = null; this.totals = {};
     } finally { this.busy.list = false; }
     this.emit();
@@ -118,9 +119,9 @@ class ExplorerState {
   async count(): Promise<void> {
     const node = this.node;
     try {
-      const d = await this.get({ rows: 1, node });
+      const reply = await this.get({ rows: 1, node });
       if (node !== this.node) return;
-      for (const k of KINDS) this.totals[k] = d.kinds?.[k]?.total ?? 0;
+      for (const kind of KINDS) this.totals[kind] = reply.kinds?.[kind]?.total ?? 0;
       this.emit();
     } catch { /* poll() tells the state of the Tap. */ }
   }
@@ -137,15 +138,15 @@ class ExplorerState {
     void this.count();
   }
   /** Shows one kind. */
-  setKind(k: Kind): void { if (k !== this.kind) { this.kind = k; this.page = 0; this.list = none(); this.again(); } }
+  setKind(kind: Kind): void { if (kind !== this.kind) { this.kind = kind; this.page = 0; this.list = none(); this.again(); } }
   /** Turns the page. */
-  turn(d: number): void { this.page = Math.max(0, Math.min(this.list.pages - 1, this.page + d)); this.again(); }
+  turn(step: number): void { this.page = Math.max(0, Math.min(this.list.pages - 1, this.page + step)); this.again(); }
   /** Sets how many rows a page holds. */
-  setRows(n: number): void { if (n !== this.rows) { this.page = Math.floor((this.page * this.rows) / n); this.rows = n; this.again(); } }
+  setRows(rowCount: number): void { if (rowCount !== this.rows) { this.page = Math.floor((this.page * this.rows) / rowCount); this.rows = rowCount; this.again(); } }
   /** Finds words in the labels, the second lines and the ids. */
-  setFind(q: string): void { this.find = q.trim(); this.page = 0; this.again(); }
+  setFind(words: string): void { this.find = words.trim(); this.page = 0; this.again(); }
 
-  /** Opens a resource in RESOURCE. `back` false: it is a step back, not a new one. */
+  /** Opens a resource in RESOURCE. `step` false: it is a step back, not a new one. */
   openResource(kind: AnyKind, id: string, step = true): void {
     if (this.pick && this.pick.kind === kind && this.pick.id === id) { this.again(); return; }
     if (this.pick && step) { this.trail.push(this.pick); if (this.trail.length > 30) this.trail.shift(); }
@@ -155,14 +156,14 @@ class ExplorerState {
     this.again();
   }
   /** Opens the resource before. */
-  back(): void { const p = this.trail.pop(); if (p) this.openResource(p.kind, p.id, false); }
+  back(): void { const before = this.trail.pop(); if (before) this.openResource(before.kind, before.id, false); }
 
   /** Gives the MXL flow that the open resource is, or ''. Why: the Tap tags its own resources with it. */
   flowId(): string {
-    const o = this.open;
-    if (!o?.mine) return '';
-    const t = o.json?.tags?.[FLOW_TAG];
-    return Array.isArray(t) && typeof t[0] === 'string' ? t[0] : '';
+    const opened = this.open;
+    if (!opened?.mine) return '';
+    const tag = opened.json?.tags?.[FLOW_TAG];
+    return Array.isArray(tag) && typeof tag[0] === 'string' ? tag[0] : '';
   }
 
   /** Reads the meter of the open resource's flow, with only the new points of its history. */
@@ -173,23 +174,24 @@ class ExplorerState {
     try {
       if (!this.domain) {
         // The Tap's own flows are in its home domain: the one that has the main bus.
-        const l = await (await fetch(`${DAEMON}/api/mxl/explorer`, { cache: 'no-store' })).json();
-        const ds: { id: string; flow_count: number }[] = l.domains ?? [];
-        this.domain = (ds.find((d) => /^domain-wbs-dmf/.test(d.id)) ?? ds.slice().sort((a, b) => b.flow_count - a.flow_count)[0])?.id ?? '';
+        const listing = await (await fetch(`${DAEMON}/api/mxl/explorer`, { cache: 'no-store' })).json();
+        const domains: { id: string; flow_count: number }[] = listing.domains ?? [];
+        this.domain = (domains.find((domain) => /^domain-wbs-dmf/.test(domain.id)) ?? domains.slice().sort((left, right) => right.flow_count - left.flow_count)[0])?.id ?? '';
       }
-      const r = await fetch(`${DAEMON}/api/mxl/explorer/flow?domain=${encodeURIComponent(this.domain)}&flow=${encodeURIComponent(id)}${this.next === null ? '' : `&since=${this.next}`}`, { cache: 'no-store' });
+      const response = await fetch(`${DAEMON}/api/mxl/explorer/flow?domain=${encodeURIComponent(this.domain)}&flow=${encodeURIComponent(id)}${this.next === null ? '' : `&since=${this.next}`}`, { cache: 'no-store' });
       if (pick !== this.pick) return;
-      if (!r.ok) {
+      if (!response.ok) {
         this.flow = null; this.points = []; this.next = null;
         this.flowError = 'NOT ON AIR'; // A flow that nothing wants has no ring yet.
       } else {
-        const d: FlowDetail = await r.json();
-        const h = d.history;
-        this.points = this.next !== null && h.from === this.next ? this.points.concat(h.points) : h.points.slice();
-        if (this.points.length > h.max) this.points.splice(0, this.points.length - h.max);
-        this.next = h.next;
-        this.flow = d;
-        this.flowError = d.metering.error;
+        const detail: FlowDetail = await response.json();
+        const history = detail.history;
+        this.points = this.next !== null && history.from === this.next ? this.points.concat(history.points) : history.points.slice();
+        if (this.points.length > history.max) this.points.splice(0, this.points.length - history.max);
+        this.next = history.next;
+        this.flow = detail;
+        this.flowError = detail.metering.error;
+
       }
     } catch { this.flow = null; } finally { this.busy.flow = false; }
     this.emit();
