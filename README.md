@@ -170,6 +170,26 @@ The Tap answers on `http://localhost:8467`. The answers below are from a Tap wit
 **`POST /api/nmos-toolkit`**
 <!-- /made:api -->
 
+The query of `GET /api/is04` (from `rust/src/list.rs` in NMOS-IS-04.WBSps.ca):
+
+| Key | Value |
+|---|---|
+| `kind` | One kind only: `nodes`, `devices`, `sources`, `flows`, `senders` or `receivers`. |
+| `rows` | Rows on a page, 1 … 200. The default is 8. |
+| `<kind>` | The page number of that kind, from 0. Example: `senders=1`. |
+| `node` | A node id. The reply lists only the resources of that node. |
+| `q` | Words to find in the label, the second line or the id. |
+| `<kind>_g`, `<kind>_s` | A group of the kind, and a family in that group. |
+| `open` | `<kind>/<id>`. The reply gives that resource with all its fields. |
+
+`POST /api/is04`: `add` takes an `http://` address of a Node API. With `"query": true`, it is a Query API.
+`remove` takes away an address that you added.
+
+`POST /api/nmos-toolkit`: the body is `{"do": "install"}`, `{"do": "launch"}` or `{"do": "stop"}`.
+
+The face also reads `GET /api/mxl/explorer` (the domains) and `GET /api/mxl/explorer/flow?domain=…&flow=…&since=…`
+(the meter of an MXL (Media eXchange Layer) flow).
+
 ## Hooks and handles
 
 <!-- made:hooks -->
@@ -222,7 +242,7 @@ npm install && npx vite
 - **As a face**: the XTM mounts this repo as `NMOS-Explorer.WBSps.ca/`. The face imports the parts that it shares (the module shell, the dot screens) from the `src/` of the XTM, so it runs inside the XTM or a page with that folder. The XTM uses it so (`src/app.ts`):
 
   ```ts
-  mountLazy(nmosexplorerStageEl, () => import('../NMOS-Explorer.WBSps.ca/web'), (m, el) => new m.NmosExplorerView(el).build());
+  mountLazy(nmosexplorerStageElement, () => import('../NMOS-Explorer.WBSps.ca/web'), (loaded, element) => new loaded.NmosExplorerView(element).build());
   ```
 - **Licence**: Apache 2.0 ([LICENSE](LICENSE), [NOTICE](NOTICE)). Keep the notices. Ward-Beck Systems is a trademark; the licence does not cover the name.
 <!-- /made:reuse -->
@@ -251,6 +271,25 @@ node tools/module-test.mjs NMOS-Explorer.WBSps.ca
 | `web/nmos-explorer.css` | The face's layout |
 | `module.json` | The cards of the modules: what each one is, its core code and its steps |
 | `test/module-test.json` | The checks for `tools/module-test.mjs` (see [TEST.md](TEST.md)) |
+
+## MIDI 2.0
+
+The MIDI (Musical Instrument Digital Interface) 2.0 profile is a draft. It is not registered with the MIDI Association.
+Read [midi/README.md](midi/README.md) and [midi/profile.json](midi/profile.json). The tool `tools/midi2_profiles.py`
+(WBSps.ca) writes them. Do not edit them by hand.
+
+The profile names the plugin `is04`, bucket CONTROL. It lists no parameters.
+
+## Install and deploy
+
+1. Install the Ward-Beck Audio Tap on your computer. On Linux, get the download from the
+   [Tap README](https://github.com/WardBeckSystems/Ward-Beck-Audio-Tap#-quick-start) and run `bash install.sh`.
+2. Open the XTM (Ward-Beck XTM console) at https://xtm.wbsps.ca.
+3. Open **NMOS → NMOS EXPLORER**.
+
+For a developer: the XTM builds the face. In the XTM folder, run `npm install`, then `npm run dev` for a local page or
+`npm run build` to write `dist/`. The maintainer deploys the site with `python3 deploy.py` from the XTM folder. This
+repo has no deploy step of its own.
 
 ## Licence
 
