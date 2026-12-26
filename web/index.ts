@@ -17,11 +17,11 @@
 import { registerApiHover, type ApiTarget } from '../../src/app/api-hover';
 import { dotName, setDotName, setDotAlarm, clearDotAlarm } from '../../src/views/xtm/lib/dot-name';
 import { openDotKeyboard } from '../../src/views/xtm/lib/dot-keyboard';
-import { esc as escapeHtml } from '../../src/modules/wbs-module';
 import { putText } from '../../src/modules/visible-loop';
 import { Pod22Rack8 } from '../../src/meters/pod22';
 import { drawGraph } from '../../src/modules/flow-meter';
 import { explorer, KINDS, type AnyKind, type Kind, type Open } from './explorer';
+import { escapeMarkup } from '../../src/core/escape-markup';
 
 /** The characters of a node's name, a resource's name, a RESOURCE screen and an alarm. */
 const NODE_COLUMNS = 22, RESOURCE_COLUMNS = 34, SCREEN_COLUMNS = 16, ALARM_COLUMNS = 14;
@@ -179,8 +179,8 @@ export class NmosExplorerView {
     this.pager('nodes', this.nodePage, pages);
     this.put('nodes', this.find('[data-nmx-list="nodes"]'), items.slice(this.nodePage * this.nodeRows, (this.nodePage + 1) * this.nodeRows).map((item) => {
       const on = !item.dead && item.id === state.node;
-      return `<button type="button" class="nmx-row${on ? ' active' : ''}" ${item.dead ? 'data-nmx-dead' : `data-nmx-node="${escapeHtml(item.id)}"`} aria-pressed="${on}" title="${escapeHtml(item.title)}">
-        <i class="nmx-lamp ${item.lamp}"></i>${dotName(item.label, NODE_COLUMNS, '', on ? 'green' : 'red')}<span class="nmx-meta">${escapeHtml(item.meta)}</span></button>`;
+      return `<button type="button" class="nmx-row${on ? ' active' : ''}" ${item.dead ? 'data-nmx-dead' : `data-nmx-node="${escapeMarkup(item.id)}"`} aria-pressed="${on}" title="${escapeMarkup(item.title)}">
+        <i class="nmx-lamp ${item.lamp}"></i>${dotName(item.label, NODE_COLUMNS, '', on ? 'green' : 'red')}<span class="nmx-meta">${escapeMarkup(item.meta)}</span></button>`;
     }).join(''));
   }
 
@@ -202,8 +202,8 @@ export class NmosExplorerView {
     this.put('resources', this.find('[data-nmx-list="resources"]'), state.list.rows.map((row) => {
       const on = state.pick?.id === row.id && state.pick.kind === state.kind;
       const lit = row.active === undefined || row.active === null ? true : row.active;
-      return `<button type="button" class="nmx-row${on ? ' active' : ''}" data-nmx-res="${escapeHtml(row.id)}" aria-pressed="${on}" title="${escapeHtml(`${row.label}\n${row.sub}\n${row.id}`)}">
-        <i class="nmx-lamp${lit ? ' lit' : ''}"></i>${dotName(row.label, RESOURCE_COLUMNS, '', on ? 'green' : 'red')}<span class="nmx-meta">${escapeHtml(row.sub)}</span></button>`;
+      return `<button type="button" class="nmx-row${on ? ' active' : ''}" data-nmx-res="${escapeMarkup(row.id)}" aria-pressed="${on}" title="${escapeMarkup(`${row.label}\n${row.sub}\n${row.id}`)}">
+        <i class="nmx-lamp${lit ? ' lit' : ''}"></i>${dotName(row.label, RESOURCE_COLUMNS, '', on ? 'green' : 'red')}<span class="nmx-meta">${escapeMarkup(row.sub)}</span></button>`;
     }).join(''));
   }
 
@@ -218,7 +218,7 @@ export class NmosExplorerView {
       button.title = id ? `Open its ${link.key.toLowerCase()} (${id})` : `It names no ${link.key.toLowerCase()}`;
     }
     this.find<HTMLButtonElement>('[data-nmx-back]').disabled = !state.trail.length;
-    this.put('fields', this.find('[data-nmx-fields]'), opened ? fields(opened).map(([legend, value]) => `<div title="${escapeHtml(value)}"><b>${legend}</b><span>${escapeHtml(value)}</span></div>`).join('') : '<div><b>KIND</b><span>--</span></div>');
+    this.put('fields', this.find('[data-nmx-fields]'), opened ? fields(opened).map(([legend, value]) => `<div title="${escapeMarkup(value)}"><b>${legend}</b><span>${escapeMarkup(value)}</span></div>`).join('') : '<div><b>KIND</b><span>--</span></div>');
 
     const flow = state.flow, on = !!state.flowId();
     this.find('[data-nmx-metering]').hidden = !on;
