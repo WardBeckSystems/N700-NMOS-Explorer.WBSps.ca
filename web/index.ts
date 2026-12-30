@@ -24,6 +24,8 @@ import { explorer, KINDS, type AnyKind, type Kind, type Open } from './explorer'
 import { escapeMarkup } from '../../src/core/escape-markup';
 
 /** The characters of a node's name, a resource's name, a RESOURCE screen and an alarm. */
+/** A WebSocket transport is shown as WS and an icon (user, 2026-12-29), so that it takes less room. */
+const shortTransport = (text: string): string => text.replace(/(urn:x-nmos:transport:)?websocket/gi, 'WS \u21c4');
 const NODE_COLUMNS = 22, RESOURCE_COLUMNS = 34, SCREEN_COLUMNS = 16, ALARM_COLUMNS = 14;
 /** The characters of the FIND screen, and of what can be typed on it. */
 const FIND_COLUMNS = 24, FIND_MAXIMUM = 40;
@@ -59,7 +61,7 @@ function fields(opened: Open): [string, string][] {
   if (resource.grain_rate) add('GRAINS/S', resource.grain_rate.numerator / (resource.grain_rate.denominator ?? 1));
   if (resource.channels) add('CHANNELS', resource.channels.length);
   if (resource.caps?.media_types) add('TAKES', resource.caps.media_types.join(' '));
-  if (opened.transport) { add('TRANSPORT', opened.transport); add('STATE', opened.active ? 'ACTIVE' : 'OFF'); }
+  if (opened.transport) { add('TRANSPORT', shortTransport(opened.transport)); add('STATE', opened.active ? 'ACTIVE' : 'OFF'); }
   add('SDP', resource.manifest_href);
   add('SEEN BY', opened.from.join(', '));
   add('ID', opened.id);
@@ -180,7 +182,7 @@ export class NmosExplorerView {
     this.put('nodes', this.find('[data-nmx-list="nodes"]'), items.slice(this.nodePage * this.nodeRows, (this.nodePage + 1) * this.nodeRows).map((item) => {
       const on = !item.dead && item.id === state.node;
       return `<button type="button" class="nmx-row${on ? ' active' : ''}" ${item.dead ? 'data-nmx-dead' : `data-nmx-node="${escapeMarkup(item.id)}"`} aria-pressed="${on}" title="${escapeMarkup(item.title)}">
-        <i class="nmx-lamp ${item.lamp}"></i>${dotName(item.label, NODE_COLUMNS, '', on ? 'green' : 'red')}<span class="nmx-meta">${escapeMarkup(item.meta)}</span></button>`;
+        <i class="nmx-lamp ${item.lamp}"></i>${dotName(item.label, NODE_COLUMNS, '', item.dead ? 'red' : 'green')}<span class="nmx-meta">${escapeMarkup(item.meta)}</span></button>`;
     }).join(''));
   }
 
@@ -203,7 +205,7 @@ export class NmosExplorerView {
       const on = state.pick?.id === row.id && state.pick.kind === state.kind;
       const lit = row.active === undefined || row.active === null ? true : row.active;
       return `<button type="button" class="nmx-row${on ? ' active' : ''}" data-nmx-res="${escapeMarkup(row.id)}" aria-pressed="${on}" title="${escapeMarkup(`${row.label}\n${row.sub}\n${row.id}`)}">
-        <i class="nmx-lamp${lit ? ' lit' : ''}"></i>${dotName(row.label, RESOURCE_COLUMNS, '', on ? 'green' : 'red')}<span class="nmx-meta">${escapeMarkup(row.sub)}</span></button>`;
+        <i class="nmx-lamp${lit ? ' lit' : ''}"></i>${dotName(row.label, RESOURCE_COLUMNS, '', lit ? 'green' : 'red')}<span class="nmx-meta">${escapeMarkup(shortTransport(row.sub))}</span></button>`;
     }).join(''));
   }
 

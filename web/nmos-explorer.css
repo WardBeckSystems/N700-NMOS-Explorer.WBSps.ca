@@ -12,6 +12,10 @@
 .nmx-row:is(:hover, :focus-visible) { outline: 1px solid rgba(255, 59, 47, 0.55); outline-offset: 0; }
 .nmx-row.active { box-shadow: 0 0 0 1px rgba(57, 255, 110, 0.55), 0 0 6px rgba(57, 255, 110, 0.35); }
 .nmx-row .dm-name { max-width: none; width: calc(var(--dm-cols) * 9px); }
+/* The names of the lists are small (user, 2026-12-29: "this dot matrix is hard to read like this"): the lit dots are so
+   large that they join into strokes, with no glow, and the dark dots step back. */
+.nmx-row .dm-name .dm-dots.dm-lit { stroke-width: 1.2px; filter: none; }
+.nmx-row .dm-name .dm-dots:not(.dm-lit) { opacity: 0.25; }
 .nmx-meta { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-align: right; }
 .nmx-age { white-space: nowrap; text-align: right; }
 .ir-idle .nmx-row { cursor: default; }
