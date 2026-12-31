@@ -264,7 +264,7 @@ export class NmosExplorerView {
     if (at('back')) { state.back(); return; }
     const link = LINKS.find((candidate) => candidate.key === at('link')?.dataset.nmxLink);
     if (link && state.open) { const id = link.id(state.open); if (id) state.openResource(link.kind, id); return; }
-    if (at('find')) openDotKeyboard({ title: 'FIND', value: state.find, max: FIND_MAXIMUM, done: (words) => state.setFind(words) });
+    if (at('find')) openDotKeyboard({ title: 'FIND', value: state.find, maximum: FIND_MAXIMUM, done: (words) => state.setFind(words) });
   }
 
   /** Gives the API call behind a control, for the API hover. The explorer only reads. */
