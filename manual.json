@@ -1,0 +1,266 @@
+{
+  "modules": [
+    {
+      "model": "N700",
+      "name": "NMOS Explorer Nodes",
+      "purpose": "This module lists each NMOS node that the Audio Tap finds. NMOS (Networked Media Open Specifications) is the way that network media equipment tells what it has. Start here when you want to look into one device.",
+      "works": "The Tap finds nodes by Bonjour, from registries and from addresses added by hand. It reads each one again every 20 s while you look. The node that you pick here sets what IS-04 RESOURCES lists, and it opens in IS-04 RESOURCE. The three modules only read.",
+      "controls": [
+        {
+          "name": "Alarm screen",
+          "does": "Shows NO TAP or NO NMOS when the list cannot be read. It is dark in normal use.",
+          "match": [
+            "[data-nmx-alarm=\"nodes\"]"
+          ]
+        },
+        {
+          "name": "NODES",
+          "does": "Lists ALL NODES first, then each node with its number of resources. A green lamp means that the node is there. A red lamp and NO ANSWER mean that an address does not answer. Push a line to open that node.",
+          "match": [
+            "[data-nmx-list=\"nodes\"]"
+          ]
+        },
+        {
+          "name": "BACK",
+          "does": "Shows the page before.",
+          "match": [
+            "[data-nmx-turn=\"nodes:-1\"]"
+          ]
+        },
+        {
+          "name": "Page screen",
+          "does": "Shows the page and the number of pages.",
+          "match": [
+            "[data-nmx-page=\"nodes\"]"
+          ]
+        },
+        {
+          "name": "NEXT",
+          "does": "Shows the next page.",
+          "match": [
+            "[data-nmx-turn=\"nodes:1\"]"
+          ]
+        }
+      ],
+      "tasks": [
+        {
+          "title": "open one node",
+          "steps": [
+            "Find the name of the device in NODES. Push NEXT if necessary.",
+            "Push its line.",
+            "Look at IS-04 RESOURCES beside it.",
+            "Push ALL NODES to go back to the full list."
+          ],
+          "result": "IS-04 RESOURCES shows only the parts of that node, and IS-04 RESOURCE shows its fields."
+        },
+        {
+          "title": "find out why a node does not answer",
+          "steps": [
+            "Look for a line with a red lamp and NO ANSWER.",
+            "Hold the pointer on the line.",
+            "Read the address and the cause.",
+            "Make sure that the device has power and that its network cable is in."
+          ],
+          "result": "The line becomes green when the device answers again."
+        }
+      ],
+      "faults": [
+        {
+          "sign": "The alarm screen shows NO TAP.",
+          "cause": "The Audio Tap does not run on this computer.",
+          "remedy": "Start the Ward-Beck Audio Tap on this computer. If you do not have it, push the NO TAP screen to download it."
+        },
+        {
+          "sign": "The alarm screen shows NO NMOS.",
+          "cause": "The Tap runs, but it has no NMOS IS-04 part.",
+          "remedy": "Install a full version of the Audio Tap."
+        },
+        {
+          "sign": "A device is not in the list.",
+          "cause": "It does not announce itself, and no registry has it.",
+          "remedy": "Type its address in IS-04 DISCOVERY on the NMOS IS-04 tab, and push ADD there."
+        }
+      ]
+    },
+    {
+      "model": "N700",
+      "name": "NMOS Explorer Resources",
+      "purpose": "This module lists what is in a node: its devices, sources, flows, senders and receivers. Use it to find one sender or receiver among many.",
+      "works": "The list follows the node that you pick in IS-04 NODES. With ALL NODES it shows the resources of the whole network. The keys at the top select one kind, and FIND makes the list shorter. A picked line opens in IS-04 RESOURCE.",
+      "controls": [
+        {
+          "name": "DEVICES, SOURCES, FLOWS, SENDERS and RECEIVERS",
+          "does": "Select the kind that the list shows. The number on each key is the count of that kind. The list starts at SENDERS.",
+          "match": [
+            "[data-nmx-kind]"
+          ]
+        },
+        {
+          "name": "FIND",
+          "does": "Opens a keyboard for a search of 40 characters at most. It looks in the names, the second lines and the identifiers. An empty search shows all lines again.",
+          "match": [
+            "[data-nmx-find]"
+          ]
+        },
+        {
+          "name": "RESOURCES",
+          "does": "Lists the resources of the kind that you selected. The title shows the kind, the number found and the node. The lamp of a sender or receiver is green while it is active. Push a line to pick it.",
+          "match": [
+            "[data-nmx-list=\"resources\"]"
+          ]
+        },
+        {
+          "name": "BACK",
+          "does": "Shows the page before.",
+          "match": [
+            "[data-nmx-turn=\"resources:-1\"]"
+          ]
+        },
+        {
+          "name": "Page screen",
+          "does": "Shows the page and the number of pages.",
+          "match": [
+            "[data-nmx-page=\"resources\"]"
+          ]
+        },
+        {
+          "name": "NEXT",
+          "does": "Shows the next page.",
+          "match": [
+            "[data-nmx-turn=\"resources:1\"]"
+          ]
+        }
+      ],
+      "tasks": [
+        {
+          "title": "find a sender by its name",
+          "steps": [
+            "Push ALL NODES in IS-04 NODES.",
+            "Push SENDERS.",
+            "Push FIND and type a part of the name.",
+            "Push the line of the sender."
+          ],
+          "result": "IS-04 RESOURCE shows the sender with its address, format and state."
+        },
+        {
+          "title": "see which receivers of a device are on",
+          "steps": [
+            "Push the device in IS-04 NODES.",
+            "Push RECEIVERS.",
+            "Look at the lamps in the list."
+          ],
+          "result": "A green lamp is an active receiver. A dark lamp is a receiver that is off."
+        }
+      ],
+      "faults": [
+        {
+          "sign": "The list is empty, but the node has resources.",
+          "cause": "A search is still active, or the wrong kind is selected.",
+          "remedy": "Push FIND and clear the words. Then push the other kinds and read their numbers."
+        },
+        {
+          "sign": "All numbers show --.",
+          "cause": "The Tap has not read the node yet, or it does not run.",
+          "remedy": "Wait some seconds. Then look at the alarm screen of IS-04 NODES."
+        },
+        {
+          "sign": "A line goes away.",
+          "cause": "The Tap did not see that resource for 1 min.",
+          "remedy": "Make sure that the device has power and is on the network."
+        }
+      ]
+    },
+    {
+      "model": "N700",
+      "name": "NMOS Explorer Resource",
+      "purpose": "This module shows all about one resource: its fields and the parts that belong to it. For a flow of this Tap it also shows the level and the loudness.",
+      "works": "A resource names the next one in its chain: a sender names its flow, a flow names its source, and a source names its device. The link keys follow these names. The meters work only for resources of this Audio Tap, because the Tap can read that sound directly.",
+      "controls": [
+        {
+          "name": "RESOURCE",
+          "does": "Shows the name of the open resource. It is green, or red when the resource is off.",
+          "match": [
+            "[data-nmx-name]"
+          ]
+        },
+        {
+          "name": "NODE, DEVICE, SOURCE, FLOW and SENDER",
+          "does": "Open the part that this resource names. A key does not operate when the resource names no such part.",
+          "match": [
+            "[data-nmx-link]"
+          ]
+        },
+        {
+          "name": "BACK",
+          "does": "Opens the resource that you looked at before. It keeps the last 30.",
+          "match": [
+            "[data-nmx-back]"
+          ]
+        },
+        {
+          "name": "Fields",
+          "does": "Show the facts of the resource, such as FORMAT, RATE, CHANNELS, TRANSPORT, STATE, SDP and ID. SDP (Session Description Protocol) is the address of the file that describes the stream.",
+          "match": [
+            "[data-nmx-fields]"
+          ]
+        },
+        {
+          "name": "PEAK",
+          "where": "Only for a resource of this Tap",
+          "does": "Shows the peak level of the flow, 8 channels at most."
+        },
+        {
+          "name": "LOUDNESS LUFS",
+          "where": "Only for a resource of this Tap",
+          "does": "M is the momentary loudness of 400 ms. S is the short-term loudness of 3 s. Both are in LUFS (Loudness Units relative to Full Scale)."
+        },
+        {
+          "name": "5 MINUTES",
+          "where": "Only for a resource of this Tap",
+          "does": "Draws the last five minutes of the flow."
+        }
+      ],
+      "tasks": [
+        {
+          "title": "follow a sender back to its device",
+          "steps": [
+            "Push SENDERS in IS-04 RESOURCES and pick a sender.",
+            "Push FLOW and read the format and rate.",
+            "Push SOURCE, then push DEVICE.",
+            "Push BACK to go back one resource at a time."
+          ],
+          "result": "You know which device makes the stream and in which format."
+        },
+        {
+          "title": "make sure that a sender of this Tap has sound",
+          "steps": [
+            "Pick the sender of this Tap in IS-04 RESOURCES.",
+            "Look at PEAK.",
+            "Read M and S at LOUDNESS LUFS."
+          ],
+          "result": "The bars move when the flow has sound."
+        }
+      ],
+      "faults": [
+        {
+          "sign": "The meters are not there.",
+          "cause": "The resource belongs to another device, or it carries no flow.",
+          "remedy": "Pick a sender or flow of this Tap. For another device, first receive its stream in the Tap."
+        },
+        {
+          "sign": "The loudness screen shows NOT ON AIR.",
+          "cause": "Nothing uses that flow now, so it has no sound.",
+          "remedy": "Route the flow to a destination, and look again."
+        },
+        {
+          "sign": "The screen stays at PICK A RESOURCE.",
+          "cause": "No line is picked.",
+          "remedy": "Push a line in IS-04 RESOURCES or IS-04 NODES."
+        }
+      ],
+      "notes": [
+        "This module cannot connect a sender to a receiver. It only reads."
+      ]
+    }
+  ]
+}

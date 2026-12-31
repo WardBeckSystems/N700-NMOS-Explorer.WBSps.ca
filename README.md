@@ -28,6 +28,159 @@ picked resource with its fields, its peaks and its loudness.
 Each module has the model number **N700**. The foot of a module tells what it is: IS-04 NODES, IS-04 RESOURCES, IS-04
 RESOURCE.
 
+## Manual
+
+<!-- made:manual -->
+The same manual is in the console: put the pointer on the module and press **?**.
+
+- N700 NMOS Explorer Nodes
+- N700 NMOS Explorer Resources
+- N700 NMOS Explorer Resource
+
+### N700 NMOS Explorer Nodes
+
+#### What it is for
+
+This module lists each NMOS node that the Audio Tap finds. NMOS (Networked Media Open Specifications) is the way that network media equipment tells what it has. Start here when you want to look into one device.
+
+#### How it works
+
+The Tap finds nodes by Bonjour, from registries and from addresses added by hand. It reads each one again every 20 s while you look. The node that you pick here sets what IS-04 RESOURCES lists, and it opens in IS-04 RESOURCE. The three modules only read.
+
+#### On the face
+
+| No. | Control | What it does |
+|---|---|---|
+| 1 | **Alarm screen** | Shows NO TAP or NO NMOS when the list cannot be read. It is dark in normal use. |
+| 2 | **NODES** | Lists ALL NODES first, then each node with its number of resources. A green lamp means that the node is there. A red lamp and NO ANSWER mean that an address does not answer. Push a line to open that node. |
+| 3 | **BACK** | Shows the page before. |
+| 4 | **Page screen** | Shows the page and the number of pages. |
+| 5 | **NEXT** | Shows the next page. |
+
+#### How to open one node
+
+1. Find the name of the device in NODES. Push NEXT if necessary.
+2. Push its line.
+3. Look at IS-04 RESOURCES beside it.
+4. Push ALL NODES to go back to the full list.
+
+**Result:** IS-04 RESOURCES shows only the parts of that node, and IS-04 RESOURCE shows its fields.
+
+#### How to find out why a node does not answer
+
+1. Look for a line with a red lamp and NO ANSWER.
+2. Hold the pointer on the line.
+3. Read the address and the cause.
+4. Make sure that the device has power and that its network cable is in.
+
+**Result:** The line becomes green when the device answers again.
+
+#### If something is wrong
+
+| What you see or hear | Why | What to do |
+|---|---|---|
+| The alarm screen shows NO TAP. | The Audio Tap does not run on this computer. | Start the Ward-Beck Audio Tap on this computer. If you do not have it, push the NO TAP screen to download it. |
+| The alarm screen shows NO NMOS. | The Tap runs, but it has no NMOS IS-04 part. | Install a full version of the Audio Tap. |
+| A device is not in the list. | It does not announce itself, and no registry has it. | Type its address in IS-04 DISCOVERY on the NMOS IS-04 tab, and push ADD there. |
+
+### N700 NMOS Explorer Resources
+
+#### What it is for
+
+This module lists what is in a node: its devices, sources, flows, senders and receivers. Use it to find one sender or receiver among many.
+
+#### How it works
+
+The list follows the node that you pick in IS-04 NODES. With ALL NODES it shows the resources of the whole network. The keys at the top select one kind, and FIND makes the list shorter. A picked line opens in IS-04 RESOURCE.
+
+#### On the face
+
+| No. | Control | What it does |
+|---|---|---|
+| 1 | **DEVICES, SOURCES, FLOWS, SENDERS and RECEIVERS** | Select the kind that the list shows. The number on each key is the count of that kind. The list starts at SENDERS. |
+| 2 | **FIND** | Opens a keyboard for a search of 40 characters at most. It looks in the names, the second lines and the identifiers. An empty search shows all lines again. |
+| 3 | **RESOURCES** | Lists the resources of the kind that you selected. The title shows the kind, the number found and the node. The lamp of a sender or receiver is green while it is active. Push a line to pick it. |
+| 4 | **BACK** | Shows the page before. |
+| 5 | **Page screen** | Shows the page and the number of pages. |
+| 6 | **NEXT** | Shows the next page. |
+
+#### How to find a sender by its name
+
+1. Push ALL NODES in IS-04 NODES.
+2. Push SENDERS.
+3. Push FIND and type a part of the name.
+4. Push the line of the sender.
+
+**Result:** IS-04 RESOURCE shows the sender with its address, format and state.
+
+#### How to see which receivers of a device are on
+
+1. Push the device in IS-04 NODES.
+2. Push RECEIVERS.
+3. Look at the lamps in the list.
+
+**Result:** A green lamp is an active receiver. A dark lamp is a receiver that is off.
+
+#### If something is wrong
+
+| What you see or hear | Why | What to do |
+|---|---|---|
+| The list is empty, but the node has resources. | A search is still active, or the wrong kind is selected. | Push FIND and clear the words. Then push the other kinds and read their numbers. |
+| All numbers show --. | The Tap has not read the node yet, or it does not run. | Wait some seconds. Then look at the alarm screen of IS-04 NODES. |
+| A line goes away. | The Tap did not see that resource for 1 min. | Make sure that the device has power and is on the network. |
+
+### N700 NMOS Explorer Resource
+
+#### What it is for
+
+This module shows all about one resource: its fields and the parts that belong to it. For a flow of this Tap it also shows the level and the loudness.
+
+#### How it works
+
+A resource names the next one in its chain: a sender names its flow, a flow names its source, and a source names its device. The link keys follow these names. The meters work only for resources of this Audio Tap, because the Tap can read that sound directly.
+
+#### On the face
+
+| No. | Control | What it does |
+|---|---|---|
+| 1 | **RESOURCE** | Shows the name of the open resource. It is green, or red when the resource is off. |
+| 2 | **NODE, DEVICE, SOURCE, FLOW and SENDER** | Open the part that this resource names. A key does not operate when the resource names no such part. |
+| 3 | **BACK** | Opens the resource that you looked at before. It keeps the last 30. |
+| 4 | **Fields** | Show the facts of the resource, such as FORMAT, RATE, CHANNELS, TRANSPORT, STATE, SDP and ID. SDP (Session Description Protocol) is the address of the file that describes the stream. |
+| 5 | **PEAK** | Only for a resource of this Tap. Shows the peak level of the flow, 8 channels at most. |
+| 6 | **LOUDNESS LUFS** | Only for a resource of this Tap. M is the momentary loudness of 400 ms. S is the short-term loudness of 3 s. Both are in LUFS (Loudness Units relative to Full Scale). |
+| 7 | **5 MINUTES** | Only for a resource of this Tap. Draws the last five minutes of the flow. |
+
+#### How to follow a sender back to its device
+
+1. Push SENDERS in IS-04 RESOURCES and pick a sender.
+2. Push FLOW and read the format and rate.
+3. Push SOURCE, then push DEVICE.
+4. Push BACK to go back one resource at a time.
+
+**Result:** You know which device makes the stream and in which format.
+
+#### How to make sure that a sender of this Tap has sound
+
+1. Pick the sender of this Tap in IS-04 RESOURCES.
+2. Look at PEAK.
+3. Read M and S at LOUDNESS LUFS.
+
+**Result:** The bars move when the flow has sound.
+
+#### If something is wrong
+
+| What you see or hear | Why | What to do |
+|---|---|---|
+| The meters are not there. | The resource belongs to another device, or it carries no flow. | Pick a sender or flow of this Tap. For another device, first receive its stream in the Tap. |
+| The loudness screen shows NOT ON AIR. | Nothing uses that flow now, so it has no sound. | Route the flow to a destination, and look again. |
+| The screen stays at PICK A RESOURCE. | No line is picked. | Push a line in IS-04 RESOURCES or IS-04 NODES. |
+
+#### Good to know
+
+- This module cannot connect a sender to a receiver. It only reads.
+<!-- /made:manual -->
+
 ## Front
 
 <!-- made:front -->
