@@ -208,28 +208,7 @@ Hold the model number N700 for 0.6 s: the board opens.
 <!-- made:use -->
 Open the XTM at [#nmosexplorer](https://xtm.wbsps.ca/#nmosexplorer). The [Ward-Beck Audio Tap](https://github.com/WardBeckSystems/Ward-Beck-Audio-Tap) must run on the same computer.
 
-**N700 NMOS Explorer Nodes**
-
-1. PUSH NEXT to see more nodes.
-2. PICK a node in NODES.
-3. WATCH IS-04 RESOURCES show only its parts.
-
-**N700 NMOS Explorer Resources**
-
-1. PICK a kind, for example SENDERS.
-2. PUSH FIND and type a name.
-3. PUSH NEXT to see more lines.
-4. PICK a line.
-5. WATCH it open in IS-04 RESOURCE.
-
-**N700 NMOS Explorer Resource**
-
-1. PICK SENDERS in IS-04 RESOURCES.
-2. PICK a sender of this Tap.
-3. WATCH PEAK move when it has sound.
-4. PUSH FLOW to open its flow.
-5. PUSH BACK to return to the sender.
-6. WATCH the name of the sender come back.
+The steps of each job are in the [Manual](#manual).
 <!-- /made:use -->
 
 Open **NMOS → NMOS EXPLORER**, with the Tap running. Pick a node, then a kind, then a line: RESOURCE shows its fields. Push
