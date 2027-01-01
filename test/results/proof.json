@@ -6,84 +6,84 @@
    "unit": "api",
    "status": "skipped",
    "why": "--no-api",
-   "date": "2026-12-26T18:21:45Z",
-   "fingerprint": "1bc2699dd6e29257970b31068b703db82fb02d1a5b806fd4b37659078ea8dd54",
-   "shellCommit": "e5939b927be67392c8cd1bfc35970b674c0579ad",
-   "moduleCommit": "8b948d1facfd36df6f991bd19cebf67cd85b7d75",
+   "date": "2026-12-31T19:38:57Z",
+   "fingerprint": "97cddf7579b4f7d3f0a28303c6300bcc0edd985ae4365121699a8a731a8ffb06",
+   "shellCommit": "d7595f9c8616b9f7eef14dcadcb651ff5351822b",
+   "moduleCommit": "c0365b9965d3c78f3070a16ab2e6370a2c26820b",
    "tools": {
     "node": "24.11",
     "chrome": "159",
     "vite": "8.3.8"
    },
-   "dependencies": "96bda68a1f74"
+   "dependencies": "0aa56380d05a"
   },
   "checks": {
    "format": 1,
    "unit": "checks",
    "status": "skipped",
    "why": "none listed",
-   "date": "2026-12-26T18:21:45Z",
-   "fingerprint": "1bc2699dd6e29257970b31068b703db82fb02d1a5b806fd4b37659078ea8dd54",
-   "shellCommit": "e5939b927be67392c8cd1bfc35970b674c0579ad",
-   "moduleCommit": "8b948d1facfd36df6f991bd19cebf67cd85b7d75",
+   "date": "2026-12-31T23:43:09Z",
+   "fingerprint": "97cddf7579b4f7d3f0a28303c6300bcc0edd985ae4365121699a8a731a8ffb06",
+   "shellCommit": "882f8b48904169ebe51fdf0a8711e92c3fc41209",
+   "moduleCommit": "c0365b9965d3c78f3070a16ab2e6370a2c26820b",
    "tools": {
     "node": "24.11",
     "chrome": "159",
     "vite": "8.3.8"
    },
-   "dependencies": "96bda68a1f74"
+   "dependencies": "0aa56380d05a"
   },
   "golden": {
    "format": 1,
    "unit": "golden",
    "status": "pass",
    "why": "1 view(s) as stored",
-   "date": "2026-12-26T18:21:45Z",
-   "fingerprint": "1bc2699dd6e29257970b31068b703db82fb02d1a5b806fd4b37659078ea8dd54",
-   "shellCommit": "e5939b927be67392c8cd1bfc35970b674c0579ad",
-   "moduleCommit": "8b948d1facfd36df6f991bd19cebf67cd85b7d75",
+   "date": "2026-12-31T23:43:09Z",
+   "fingerprint": "97cddf7579b4f7d3f0a28303c6300bcc0edd985ae4365121699a8a731a8ffb06",
+   "shellCommit": "882f8b48904169ebe51fdf0a8711e92c3fc41209",
+   "moduleCommit": "c0365b9965d3c78f3070a16ab2e6370a2c26820b",
    "tools": {
     "node": "24.11",
     "chrome": "159",
     "vite": "8.3.8"
    },
-   "dependencies": "96bda68a1f74"
+   "dependencies": "0aa56380d05a"
   },
   "links": {
    "format": 1,
    "unit": "links",
    "status": "pass",
-   "why": "4 pages, 22 links, external skipped",
-   "date": "2026-12-26T18:21:45Z",
-   "fingerprint": "1bc2699dd6e29257970b31068b703db82fb02d1a5b806fd4b37659078ea8dd54",
-   "shellCommit": "e5939b927be67392c8cd1bfc35970b674c0579ad",
-   "moduleCommit": "8b948d1facfd36df6f991bd19cebf67cd85b7d75",
+   "why": "4 pages (built-in check: relative paths; no anchors, no outside hosts)",
+   "date": "2026-12-31T23:43:09Z",
+   "fingerprint": "97cddf7579b4f7d3f0a28303c6300bcc0edd985ae4365121699a8a731a8ffb06",
+   "shellCommit": "882f8b48904169ebe51fdf0a8711e92c3fc41209",
+   "moduleCommit": "c0365b9965d3c78f3070a16ab2e6370a2c26820b",
    "tools": {
     "node": "24.11",
     "chrome": "159",
     "vite": "8.3.8"
    },
-   "dependencies": "96bda68a1f74"
+   "dependencies": "0aa56380d05a"
   },
   "rust": {
    "format": 1,
    "unit": "rust",
    "status": "skipped",
    "why": "--no-rust",
-   "date": "2026-12-26T18:21:45Z",
-   "fingerprint": "1bc2699dd6e29257970b31068b703db82fb02d1a5b806fd4b37659078ea8dd54",
-   "shellCommit": "e5939b927be67392c8cd1bfc35970b674c0579ad",
-   "moduleCommit": "8b948d1facfd36df6f991bd19cebf67cd85b7d75",
+   "date": "2026-12-31T19:38:57Z",
+   "fingerprint": "97cddf7579b4f7d3f0a28303c6300bcc0edd985ae4365121699a8a731a8ffb06",
+   "shellCommit": "d7595f9c8616b9f7eef14dcadcb651ff5351822b",
+   "moduleCommit": "c0365b9965d3c78f3070a16ab2e6370a2c26820b",
    "tools": {
     "node": "24.11",
     "chrome": "159",
     "vite": "8.3.8"
    },
-   "dependencies": "96bda68a1f74"
+   "dependencies": "0aa56380d05a"
   }
  },
  "sets": {
-  "96bda68a1f74": [
+  "0aa56380d05a": [
    "SUB MODULE - NMOS-Explorer.WBSps.ca/.gitignore",
    "SUB MODULE - NMOS-Explorer.WBSps.ca/LICENSE",
    "SUB MODULE - NMOS-Explorer.WBSps.ca/NOTICE",
@@ -94,6 +94,7 @@
    "SUB MODULE - NMOS-Explorer.WBSps.ca/docs/front-n700-is-04-resources.png",
    "SUB MODULE - NMOS-Explorer.WBSps.ca/docs/front.png",
    "SUB MODULE - NMOS-Explorer.WBSps.ca/docs/pcb.png",
+   "SUB MODULE - NMOS-Explorer.WBSps.ca/manual.json",
    "SUB MODULE - NMOS-Explorer.WBSps.ca/midi/README.md",
    "SUB MODULE - NMOS-Explorer.WBSps.ca/midi/profile.json",
    "SUB MODULE - NMOS-Explorer.WBSps.ca/module-interface.json",
